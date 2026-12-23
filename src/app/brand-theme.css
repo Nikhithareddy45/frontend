@@ -1,0 +1,49 @@
+/*
+  VARENYAM CREATIONS — brand theme
+  ---------------------------------
+  Paste the contents below into your existing src/app/globals.css,
+  underneath your Tailwind import line(s). Keep your existing
+  @tailwind / @import "tailwindcss" lines exactly as they are —
+  this file only adds tokens on top, so it works whether your
+  project is on Tailwind v3 or v4.
+
+  Components reference these as e.g. bg-(--color-bg),
+  text-(--color-accent), and the .font-heading / .font-body
+  helper classes below — no tailwind.config changes required.
+*/
+
+:root {
+  --color-bg: #FAF7F5;
+  --color-bg-secondary: #EFE7E3;
+  --color-text: #1F1817;
+  --color-accent: #6F0C0C;
+  --color-accent-hover: #520808;
+}
+
+html,
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+/* Applied via next/font variables set in layout.tsx */
+.font-heading {
+  font-family: var(--font-heading), Georgia, serif;
+  letter-spacing: 0.01em;
+}
+
+.font-body {
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+/* Respect reduced-motion preferences across the site */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

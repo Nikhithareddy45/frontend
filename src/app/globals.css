@@ -1,26 +1,45 @@
 @import "tailwindcss";
 
+/* === Varenyam Creations — brand theme ===
+   Fixed brand colours and type scale from the blueprint. Components
+   reference these as e.g. bg-(--color-bg), text-(--color-accent) —
+   Tailwind v4's shorthand for var() — so no tailwind.config / @theme
+   mapping is required for them to work. */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-bg: #FAF7F5;
+  --color-bg-secondary: #EFE7E3;
+  --color-text: #1F1817;
+  --color-accent: #6F0C0C;
+  --color-accent-hover: #520808;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+/* Font variables are set on <html> in layout.tsx via next/font
+   (Playfair Display → --font-heading, Inter → --font-body). */
+.font-heading {
+  font-family: var(--font-heading), Georgia, serif;
+  letter-spacing: 0.01em;
+}
+
+.font-body {
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+/* Respect reduced-motion preferences site-wide (carousels, hover
+   transitions, etc. — see blueprint §16). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
